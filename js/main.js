@@ -37,13 +37,22 @@ const createCard = ({ target }) => {
     card.draggable = "true";
     card.contentEditable = "true";
 
+    const colorPicker = document.createElement("input");
+    colorPicker.type = "color";
+    colorPicker.className = "card-color";
+    colorPicker.value = "#a8a4a4";
+
+    colorPicker.addEventListener("input", (e) => {
+        card.style.borderColor = e.target.value;
+    });
+
     card.addEventListener("focusout", () => {
         card.contentEditable = "false";
         if (!card.textContent) card.remove();
     });
 
     card.addEventListener("dragstart", dragStart);
-
+    card.appendChild(colorPicker);
     target.append(card);
     card.focus();
 };
